@@ -23,6 +23,8 @@ composer install
 
 That installs PHPCS, WordPress Coding Standards, PHPCompatibilityWP, and PHPUnit.
 
+`composer.json` pins `config.platform.php` to **7.4**, the lowest supported version. Composer therefore resolves `composer.lock` as though it were running on 7.4, so the same lock file installs cleanly on every PHP version in the support window rather than only the one it happened to be generated on. Leave that setting alone unless the minimum supported PHP changes — without it, CI fails on the oldest matrix entry.
+
 ### A WordPress install to test against
 
 The suite runs against a **real WordPress install**, not mocks. Any install works — point `WPLS_WP_ROOT` at it and make sure the plugin is active there:
