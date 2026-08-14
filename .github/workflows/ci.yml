@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coding-standards:
+    name: Coding standards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@v3
+
+      # Zero errors *and* zero warnings is the bar for this project.
+      - name: PHPCS
+        run: vendor/bin/phpcs --report=full --runtime-set ignore_warnings_on_exit 0
+
+      - name: PHP syntax check
+        run: |
+          find social-post-scheduler-for-linkedin -name '*.php' -print0 \
+            | xargs -0 -n1 -P4 php -l > /dev/null
+
+  tests:
+    name: Tests (PHP ${{ matrix.php }}, WP ${{ matrix.wordpress }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.1', '8.3']
+        wordpress: ['latest']
+        include:
+          - php: '8.3'
+            wordpress: '6.3'
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, intl, mysqli, pdo_mysql, openssl, zip, gd
+          coverage: none
+          tools: composer:v2, wp-cli
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@v3
+
+      - name: Install WordPress
+        env:
+          WP_VERSION: ${{ matrix.wordpress }}
+        run: |
+          wp core download --version="$WP_VERSION" --path=wp --quiet
+          wp config create \
+            --path=wp \
+            --dbname=wordpress_test \
+            --dbuser=root \
+            --dbpass=root \
+            --dbhost=127.0.0.1 \
+            --skip-check
+          wp core install \
+            --path=wp \
+            --url=http://localhost:8899 \
+            --title="CI" \
+            --admin_user=admin \
+            --admin_password=admin \
+            --admin_email=ci@example.test \
+            --skip-email
+          # The OAuth callback is a REST route; plain permalinks would make the
+          # redirect URI unregisterable, which the plugin asserts against.
+          wp rewrite structure '/%postname%/' --path=wp
+
+      - name: Activate the plugin
+        run: |
+          cp -r social-post-scheduler-for-linkedin wp/wp-content/plugins/
+          wp plugin activate social-post-scheduler-for-linkedin --path=wp
+
+      - name: PHPUnit
+        env:
+          WPLS_WP_ROOT: ${{ github.workspace }}/wp
+        run: vendor/bin/phpunit --no-coverage
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, mysqli, pdo_mysql, openssl, zip, gd
+          coverage: none
+          tools: wp-cli
+
+      - name: Install WordPress
+        run: |
+          wp core download --path=wp --quiet
+          wp config create --path=wp --dbname=wordpress_test --dbuser=root \
+            --dbpass=root --dbhost=127.0.0.1 --skip-check
+          wp core install --path=wp --url=http://localhost:8899 --title="CI" \
+            --admin_user=admin --admin_password=admin \
+            --admin_email=ci@example.test --skip-email
+
+      - name: Install Plugin Check
+        run: wp plugin install plugin-check --activate --path=wp
+
+      - name: Run Plugin Check
+        run: |
+          cp -r social-post-scheduler-for-linkedin wp/wp-content/plugins/
+          wp plugin activate social-post-scheduler-for-linkedin --path=wp
+          wp plugin check social-post-scheduler-for-linkedin \
+            --path=wp \
+            --require=wp/wp-content/plugins/plugin-check/cli.php \
+            --categories=general,plugin_repo,security,performance,accessibility \
+            --include-experimental \
+            --format=csv \
+            --fields=file,line,type,code,message

@@ -1,0 +1,738 @@
+# Copyright (C) 2026 Your Name
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Social Post Scheduler for LinkedIn 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/social-post-scheduler-for-linkedin\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-14T21:57:28+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: social-post-scheduler-for-linkedin\n"
+
+#. Plugin Name of the plugin
+#: social-post-scheduler-for-linkedin.php
+msgid "Social Post Scheduler for LinkedIn"
+msgstr ""
+
+#. Description of the plugin
+#: social-post-scheduler-for-linkedin.php
+msgid "Automatically publishes scheduled WordPress posts to a LinkedIn organization page using the LinkedIn Posts API, with a durable retry queue, logging and diagnostics."
+msgstr ""
+
+#. Author of the plugin
+#: social-post-scheduler-for-linkedin.php
+msgid "Your Name"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version.
+#: social-post-scheduler-for-linkedin.php:56
+#, php-format
+msgid "Social Post Scheduler for LinkedIn requires PHP %1$s or newer. This site is running PHP %2$s, so the plugin has not been loaded."
+msgstr ""
+
+#: src/Admin/LogsPage.php:71
+#: src/Admin/LogsPage.php:105
+msgid "LinkedIn Scheduler Logs"
+msgstr ""
+
+#: src/Admin/LogsPage.php:72
+msgid "Logs"
+msgstr ""
+
+#: src/Admin/LogsPage.php:88
+#: src/Admin/SettingsPage.php:385
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: src/Admin/LogsPage.php:159
+msgid "All statuses"
+msgstr ""
+
+#: src/Admin/LogsPage.php:160
+msgid "Success"
+msgstr ""
+
+#: src/Admin/LogsPage.php:161
+#: src/Admin/MetaBox.php:323
+msgid "Failed"
+msgstr ""
+
+#: src/Admin/LogsPage.php:162
+msgid "Retrying"
+msgstr ""
+
+#: src/Admin/LogsPage.php:163
+#: src/Admin/MetaBox.php:320
+msgid "Queued"
+msgstr ""
+
+#: src/Admin/LogsPage.php:164
+#: src/Admin/MetaBox.php:324
+msgid "Skipped"
+msgstr ""
+
+#: src/Admin/LogsPage.php:165
+msgid "Info"
+msgstr ""
+
+#: src/Admin/LogsPage.php:173
+msgid "Filter by status"
+msgstr ""
+
+#: src/Admin/LogsPage.php:189
+msgid "Search log messages"
+msgstr ""
+
+#: src/Admin/LogsPage.php:191
+msgid "Search messages"
+msgstr ""
+
+#: src/Admin/LogsPage.php:194
+msgid "Filter"
+msgstr ""
+
+#: src/Admin/LogsPage.php:198
+msgid "Resend all failed"
+msgstr ""
+
+#: src/Admin/LogsPage.php:199
+msgid "Clear all logs"
+msgstr ""
+
+#: src/Admin/LogsPage.php:237
+msgid "Bulk action"
+msgstr ""
+
+#: src/Admin/LogsPage.php:239
+msgid "Resend selected"
+msgstr ""
+
+#: src/Admin/LogsPage.php:241
+msgid "Apply"
+msgstr ""
+
+#: src/Admin/LogsPage.php:256
+msgid "Select"
+msgstr ""
+
+#: src/Admin/LogsPage.php:257
+msgid "When"
+msgstr ""
+
+#: src/Admin/LogsPage.php:258
+msgid "Post"
+msgstr ""
+
+#: src/Admin/LogsPage.php:259
+msgid "Action"
+msgstr ""
+
+#: src/Admin/LogsPage.php:260
+msgid "Status"
+msgstr ""
+
+#: src/Admin/LogsPage.php:261
+msgid "HTTP"
+msgstr ""
+
+#: src/Admin/LogsPage.php:262
+msgid "Try"
+msgstr ""
+
+#: src/Admin/LogsPage.php:263
+msgid "Detail"
+msgstr ""
+
+#: src/Admin/LogsPage.php:267
+msgid "No log entries yet."
+msgstr ""
+
+#: src/Admin/LogsPage.php:280
+msgid "Select this entry"
+msgstr ""
+
+#: src/Admin/LogsPage.php:354
+msgid "&laquo; Previous"
+msgstr ""
+
+#: src/Admin/LogsPage.php:355
+msgid "Next &raquo;"
+msgstr ""
+
+#. translators: %s: number of log entries.
+#: src/Admin/LogsPage.php:369
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of posts re-queued.
+#: src/Admin/LogsPage.php:441
+#, php-format
+msgid "Re-queued %d post(s) for LinkedIn publishing."
+msgstr ""
+
+#. translators: %d: number of posts re-queued.
+#: src/Admin/LogsPage.php:453
+#, php-format
+msgid "%d post was re-queued."
+msgid_plural "%d posts were re-queued."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/LogsPage.php:472
+msgid "All log entries were deleted."
+msgstr ""
+
+#: src/Admin/LogsPage.php:488
+#: src/Admin/SettingsPage.php:838
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: src/Admin/LogsPage.php:489
+#: src/Admin/MetaBox.php:285
+#: src/Admin/SettingsPage.php:839
+#: src/Auth/OAuthController.php:344
+msgid "Permission denied"
+msgstr ""
+
+#: src/Admin/MetaBox.php:74
+#: src/Admin/SettingsPage.php:87
+msgid "LinkedIn"
+msgstr ""
+
+#: src/Admin/MetaBox.php:104
+msgid "Post to LinkedIn when published"
+msgstr ""
+
+#: src/Admin/MetaBox.php:107
+msgid "Override commentary"
+msgstr ""
+
+#: src/Admin/MetaBox.php:111
+msgid "Leave blank to use the site template."
+msgstr ""
+
+#: src/Admin/MetaBox.php:117
+msgid "Prefer the post excerpt over a generated summary"
+msgstr ""
+
+#: src/Admin/MetaBox.php:120
+msgid "Hashtags"
+msgstr ""
+
+#: src/Admin/MetaBox.php:124
+msgid "marketing, WordPress"
+msgstr ""
+
+#. translators: %d: maximum number of hashtags.
+#: src/Admin/MetaBox.php:131
+#, php-format
+msgid "Up to %d hashtag is appended."
+msgid_plural "Up to %d hashtags are appended."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/MetaBox.php:139
+msgid "Last result"
+msgstr ""
+
+#: src/Admin/MetaBox.php:142
+msgid "Not sent yet."
+msgstr ""
+
+#: src/Admin/MetaBox.php:195
+msgid "Post now to LinkedIn"
+msgstr ""
+
+#: src/Admin/MetaBox.php:196
+msgid "Post to LinkedIn again"
+msgstr ""
+
+#: src/Admin/MetaBox.php:201
+msgid "This post has already been shared. Sending it again creates a second LinkedIn post."
+msgstr ""
+
+#: src/Admin/MetaBox.php:276
+msgid "Manual publishing is disabled in the LinkedIn Scheduler settings."
+msgstr ""
+
+#: src/Admin/MetaBox.php:277
+msgid "Action unavailable"
+msgstr ""
+
+#: src/Admin/MetaBox.php:284
+msgid "You do not have permission to publish this post to LinkedIn."
+msgstr ""
+
+#: src/Admin/MetaBox.php:321
+msgid "Retrying after a temporary failure"
+msgstr ""
+
+#: src/Admin/MetaBox.php:322
+msgid "Published"
+msgstr ""
+
+#: src/Admin/Notices.php:78
+msgid "Social Post Scheduler for LinkedIn is not connected to LinkedIn yet, so scheduled posts will not be shared."
+msgstr ""
+
+#: src/Admin/Notices.php:79
+msgid "Open settings"
+msgstr ""
+
+#: src/Admin/Notices.php:88
+msgid "No LinkedIn organization URN is configured, so posts cannot be published."
+msgstr ""
+
+#: src/Admin/Notices.php:89
+msgid "Set the organization"
+msgstr ""
+
+#: src/Admin/Notices.php:98
+msgid "The LinkedIn access token has expired. Reconnect the site to resume publishing."
+msgstr ""
+
+#: src/Admin/Notices.php:99
+#: src/Admin/Notices.php:113
+#: src/Admin/SettingsPage.php:465
+msgid "Reconnect"
+msgstr ""
+
+#. translators: %s: human readable duration, e.g. "5 days".
+#: src/Admin/Notices.php:110
+#, php-format
+msgid "The LinkedIn access token expires in %s and this app cannot refresh it automatically. Reconnect before then to avoid missed posts."
+msgstr ""
+
+#: src/Admin/Notices.php:145
+#: src/LinkedIn/PublishResult.php:88
+msgid "Published to LinkedIn."
+msgstr ""
+
+#: src/Admin/Notices.php:146
+msgid "The post could not be published to LinkedIn."
+msgstr ""
+
+#: src/Admin/Notices.php:169
+#: src/Admin/SettingsPage.php:98
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:86
+#: src/Admin/SettingsPage.php:391
+msgid "LinkedIn Scheduler"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:97
+msgid "LinkedIn Scheduler Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:321
+msgid "Set a LinkedIn organization URN before sending a test post."
+msgstr ""
+
+#. translators: 1: site name, 2: site URL.
+#: src/Admin/SettingsPage.php:328
+#, php-format
+msgid "Connection test from %1$s (%2$s). Sent by Social Post Scheduler for LinkedIn."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:347
+msgid "Test post sent to LinkedIn."
+msgstr ""
+
+#. translators: %s: LinkedIn post URN.
+#: src/Admin/SettingsPage.php:365
+#, php-format
+msgid "Test post created: %s. It was sent with feed distribution disabled, so it will not appear in followers' feeds."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:421
+msgid "Connection"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:425
+msgid "Connected"
+msgstr ""
+
+#. translators: %s: human readable duration, e.g. "3 days".
+#: src/Admin/SettingsPage.php:431
+#, php-format
+msgid "The access token expires in %s."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:436
+msgid "The access token has expired."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:440
+msgid "It will be refreshed automatically."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:442
+msgid "This LinkedIn app cannot refresh tokens programmatically, so the site must be reconnected manually before it expires."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:445
+msgid "Not connected"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:448
+msgid "An access token is stored but can no longer be decrypted, which usually means the authentication salts in wp-config.php changed. Reconnect to issue a fresh token."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:450
+msgid "Enter the app credentials below, save, then connect."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:458
+msgid "Granted scopes:"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:464
+msgid "Disconnect"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:466
+msgid "Test connection"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:467
+msgid "Send test post"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:469
+msgid "Connect to LinkedIn"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:475
+msgid "Add this exact URL as an authorised redirect URL in your LinkedIn app:"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:481
+msgid "This site uses plain permalinks, so the callback URL above contains a query string. LinkedIn discards the query string from redirect URLs registered in the developer portal, so connecting will fail. Switch Settings → Permalinks to any option other than Plain, then reload this page."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:487
+msgid "This server cannot provide authenticated encryption, so LinkedIn secrets are stored unencrypted. Ask your host to enable the OpenSSL extension, or define credentials in wp-config.php instead."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:522
+msgid "LinkedIn app"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:526
+msgid "Credentials are defined in wp-config.php and cannot be edited here."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:534
+msgid "Client ID"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:536
+msgid "From the Auth tab of your LinkedIn developer app."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:540
+msgid "Client secret"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:548
+msgid "A client secret is stored but can no longer be decrypted. This normally means the authentication salts in wp-config.php changed, or the database was moved to a host with different salts. Enter the client secret again to repair it."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:550
+msgid "A client secret is stored. Leave this field blank to keep it, or enter a new one to replace it."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:552
+msgid "No client secret is stored yet."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:559
+msgid "Organization URN"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:561
+msgid "For example <code>urn:li:organization:1234567</code>. A bare page ID is also accepted."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:568
+msgid "OAuth scopes"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:570
+msgid "Space separated. Requesting a scope your LinkedIn app has not been approved for makes the whole authorisation fail."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:575
+msgid "API version"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:577
+msgid "Sent as the <code>LinkedIn-Version</code> header, in YYYYMM form. Move this forward when LinkedIn sunsets a version."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:593
+msgid "Publishing"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:596
+#: src/Admin/SettingsPage.php:597
+msgid "Post types"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:619
+msgid "Enable by default"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:620
+msgid "Send new posts to LinkedIn unless the author opts out."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:626
+msgid "Allow manual publishing"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:627
+msgid "Show a \"Post now to LinkedIn\" button on already-published posts."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:631
+msgid "Commentary template"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:636
+msgid "Available tokens: {{title}}, {{excerpt}}, {{url}}, {{site_name}}, {{author}}, {{date}}, {{categories}}, {{tags}}."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:639
+msgid "Hashtag limit"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:644
+msgid "Maximum hashtags appended to a post. Set to 0 to disable."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:658
+msgid "Diagnostics"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:662
+msgid "Errors only"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:663
+msgid "Warnings and errors"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:664
+msgid "Normal activity"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:665
+msgid "Verbose"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:669
+msgid "Logging level"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:683
+msgid "Log retention"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:687
+msgid "days"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:689
+msgid "Older log rows are deleted daily. Set to 0 to keep everything."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:692
+msgid "Background queue"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:695
+msgid "Action Scheduler is active and will run publish jobs."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:696
+msgid "WP-Cron will run publish jobs. Install Action Scheduler for more reliable background processing on busy sites."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:701
+msgid "This site defines DISABLE_WP_CRON, so WordPress will not run scheduled jobs by itself. Confirm that a system cron calls wp-cron.php regularly, otherwise posts will be queued but never sent to LinkedIn."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:807
+#: src/Auth/OAuthController.php:322
+msgid "Connected to LinkedIn."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:808
+#: src/Auth/OAuthController.php:238
+msgid "Disconnected from LinkedIn."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:809
+msgid "Authorisation was cancelled or declined on LinkedIn."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:810
+msgid "The authorisation response could not be verified. Start the connection again."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:811
+msgid "LinkedIn returned an incomplete authorisation response."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:812
+msgid "The authorisation code could not be exchanged for an access token. Check the Logs screen for detail."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:813
+msgid "Save a client ID and client secret before connecting."
+msgstr ""
+
+#. translators: 1: LinkedIn error code, 2: error description.
+#: src/Auth/OAuthController.php:265
+#, php-format
+msgid "LinkedIn authorization was not completed (%1$s): %2$s"
+msgstr ""
+
+#: src/Auth/OAuthController.php:292
+msgid "Rejected a LinkedIn OAuth callback whose state value did not match a pending request."
+msgstr ""
+
+#. translators: %s: error detail returned by LinkedIn.
+#: src/Auth/OAuthController.php:308
+#, php-format
+msgid "Could not exchange the LinkedIn authorization code: %s"
+msgstr ""
+
+#: src/Auth/OAuthController.php:343
+msgid "You do not have permission to manage the LinkedIn connection."
+msgstr ""
+
+#: src/Auth/TokenStore.php:246
+msgid "LinkedIn access token refreshed."
+msgstr ""
+
+#. translators: %s: error detail returned by LinkedIn.
+#: src/Auth/TokenStore.php:259
+#, php-format
+msgid "Could not refresh the LinkedIn access token: %s"
+msgstr ""
+
+#: src/LinkedIn/Client.php:179
+msgid "An organization URN is required."
+msgstr ""
+
+#: src/LinkedIn/Client.php:243
+msgid "A LinkedIn client ID and client secret must be configured first."
+msgstr ""
+
+#: src/LinkedIn/Client.php:292
+msgid "This site is not connected to LinkedIn."
+msgstr ""
+
+#: src/LinkedIn/Client.php:335
+msgid "The LinkedIn request payload could not be encoded as JSON. A filter has most likely added a value that cannot be serialised."
+msgstr ""
+
+#: src/LinkedIn/Client.php:461
+msgid "No error detail was returned."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:90
+msgid "The post no longer exists."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:94
+msgid "The post is not published."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:102
+msgid "This post has already been published to LinkedIn."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:111
+msgid "No LinkedIn organization URN is configured."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:118
+msgid "The LinkedIn connection is missing or expired. Reconnect the site to continue publishing."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:125
+msgid "Another publish attempt for this post is already running."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:135
+msgid "The generated LinkedIn commentary was empty."
+msgstr ""
+
+#. translators: %s: LinkedIn post URN.
+#: src/LinkedIn/Publisher.php:239
+#, php-format
+msgid "Published to LinkedIn as %s."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:342
+msgid "This site is not connected to LinkedIn yet."
+msgstr ""
+
+#. translators: %d: number of LinkedIn pages the connected account administers.
+#: src/LinkedIn/Publisher.php:361
+#, php-format
+msgid "Connected. The authorised account administers %d LinkedIn page."
+msgid_plural "Connected. The authorised account administers %d LinkedIn pages."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/LinkedIn/Publisher.php:376
+msgid "LinkedIn rejected the stored access token. Reconnect the site."
+msgstr ""
+
+#: src/LinkedIn/Publisher.php:384
+msgid "Connected. The token is valid, but this LinkedIn app cannot list pages, so the organization URN must be entered manually."
+msgstr ""
+
+#: src/Scheduler/Hooks.php:109
+msgid "Could not schedule the LinkedIn publish job. Check that WP-Cron is working, then use Resend on the Logs screen."
+msgstr ""
+
+#: src/Scheduler/Hooks.php:123
+msgid "Queued for publishing to LinkedIn."
+msgstr ""
+
+#: src/Scheduler/RetryQueue.php:244
+msgid "Not retrying: LinkedIn rejected the request in a way that needs an administrator to intervene."
+msgstr ""
+
+#. translators: %d: number of attempts made.
+#: src/Scheduler/RetryQueue.php:265
+#, php-format
+msgid "Giving up after %d failed attempts. Use Resend on the Logs screen to try again."
+msgstr ""
+
+#. translators: 1: attempt number, 2: human readable delay.
+#: src/Scheduler/RetryQueue.php:308
+#, php-format
+msgid "Attempt %1$d failed; retrying in %2$s."
+msgstr ""
+
+#. translators: %d: number of deleted log rows.
+#: src/Scheduler/RetryQueue.php:388
+#, php-format
+msgid "Pruned %d expired log rows."
+msgstr ""

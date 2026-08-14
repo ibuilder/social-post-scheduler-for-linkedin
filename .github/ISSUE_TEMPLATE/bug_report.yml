@@ -1,0 +1,82 @@
+name: Bug report
+description: Something is not working as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Redact your access token and client secret** from anything you paste below.
+
+        For a security vulnerability, do not use this form — see [SECURITY.md](https://github.com/ibuilder/social-post-scheduler-for-linkedin/blob/main/SECURITY.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Schedule a post for ...
+        2. Wait for it to publish
+        3. Check LinkedIn → Logs
+    validations:
+      required: true
+
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `wp wpls status`
+      description: Run it on the affected site. This answers most of the questions we would otherwise ask.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant rows from LinkedIn → Logs
+      description: Include the HTTP status and the message. Redact anything sensitive.
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: wp-version
+    attributes:
+      label: WordPress version
+    validations:
+      required: true
+
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+    validations:
+      required: true
+
+  - type: dropdown
+    id: queue
+    attributes:
+      label: Background queue
+      options:
+        - WP-Cron
+        - Action Scheduler
+        - Not sure
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked LinkedIn → Logs and the [troubleshooting guide](https://ibuilder.github.io/social-post-scheduler-for-linkedin/troubleshooting)
+          required: true
+        - label: I have redacted tokens and secrets from everything above
+          required: true

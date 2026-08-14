@@ -1,0 +1,100 @@
+/**
+ * Admin styles for Social Post Scheduler for LinkedIn.
+ */
+
+.wpls-panel {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	margin: 20px 0;
+	padding: 12px 20px 16px;
+}
+
+.wpls-panel h2 {
+	margin-top: 8px;
+}
+
+.wpls-badge {
+	border-radius: 9px;
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.8;
+	padding: 0 10px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.wpls-badge-ok,
+.wpls-badge-success {
+	background: #d5f5e3;
+	color: #14532d;
+}
+
+.wpls-badge-off,
+.wpls-badge-failed {
+	background: #fbdada;
+	color: #8a1f11;
+}
+
+.wpls-badge-retrying,
+.wpls-badge-queued {
+	background: #fcf3cf;
+	color: #7a5c00;
+}
+
+.wpls-badge-skipped,
+.wpls-badge-info {
+	background: #e5e7eb;
+	color: #3c434a;
+}
+
+.wpls-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wpls-inline-form {
+	display: inline-block;
+	margin: 0;
+}
+
+.wpls-inline-notice {
+	margin: 12px 0 0;
+	padding: 8px 12px;
+}
+
+.wpls-redirect-uri {
+	word-break: break-all;
+}
+
+.wpls-toolbar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+	margin: 16px 0;
+}
+
+.wpls-filters,
+.wpls-maintenance {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wpls-urn {
+	font-size: 11px;
+	word-break: break-all;
+}
+
+.wpls-error {
+	color: #8a1f11;
+}
+
+#wpls_linkedin .description {
+	display: block;
+	margin-top: 4px;
+}

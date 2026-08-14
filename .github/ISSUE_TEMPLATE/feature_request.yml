@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a capability the plugin does not have
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Some things are already on the roadmap — featured image upload, per-category templates, multiple organizations per site, rate-limit throttling. A +1 on an existing issue is more useful than a new one.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve
+      description: Describe the situation, not the solution. It often turns out an existing filter already covers it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you have already tried
+      description: Which of the [existing hooks](https://ibuilder.github.io/social-post-scheduler-for-linkedin/hooks) did you look at, and why did they not fit?
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: linkedin-access
+    attributes:
+      label: LinkedIn API
+      options:
+        - label: This needs a LinkedIn API capability my app is not currently approved for
+          required: false

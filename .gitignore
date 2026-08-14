@@ -1,0 +1,23 @@
+# Dev tooling
+/vendor/
+/node_modules/
+.phpunit.result.cache
+.phpcs.xml
+phpcs.xml.bak
+
+# Local WordPress sandbox used by the test suite
+/.wp-sandbox/
+
+# Build output
+/dist/
+*.zip
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

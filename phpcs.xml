@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<ruleset name="Social Post Scheduler for LinkedIn">
+	<description>Coding standards for the plugin.</description>
+
+	<file>social-post-scheduler-for-linkedin</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/tests/bootstrap.php</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg name="basepath" value="."/>
+	<arg value="ps"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.3"/>
+
+	<rule ref="WordPress">
+		<!--
+		Class files are namespaced and autoloaded PSR-4 style rather than with
+		the class-*.php convention, which the autoloader depends on.
+		-->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="social-post-scheduler-for-linkedin"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="wpls"/>
+				<element value="WPLS"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>
