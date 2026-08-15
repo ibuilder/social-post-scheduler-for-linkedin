@@ -76,6 +76,19 @@ define( 'WPLS_CLIENT_SECRET', 'your-client-secret' );
 
 Full detail: [Security model](https://ibuilder.github.io/social-post-scheduler-for-linkedin/security).
 
+## External services
+
+This plugin connects to the **LinkedIn API**, provided by LinkedIn Corporation. That is its entire purpose, and it is the only external service contacted.
+
+It contacts LinkedIn **only in response to a deliberate action** — connecting the account, testing the connection, publishing a post that was explicitly enabled for sharing, or refreshing a token that is about to expire. Nothing is sent on activation, on a page load, or on any schedule of the plugin's own choosing. If the site is never connected, the plugin never contacts LinkedIn at all.
+
+**Sent during connection** (to `www.linkedin.com`): your app's client ID and secret, the authorisation code, and the redirect URL.
+**Sent when publishing** (to `api.linkedin.com`): post title, excerpt or generated summary, permalink, hashtags, the organization URN, and the access token.
+
+No visitor data, site analytics, or usage statistics are transmitted — to LinkedIn or to anyone else. Nothing is sent to the plugin author.
+
+LinkedIn's [API terms of use](https://www.linkedin.com/legal/l/api-terms-of-use) · [privacy policy](https://www.linkedin.com/legal/privacy-policy) · [user agreement](https://www.linkedin.com/legal/user-agreement)
+
 ## Extending
 
 Ten filters and two actions, documented in the [hooks reference](https://ibuilder.github.io/social-post-scheduler-for-linkedin/hooks):

@@ -1,6 +1,6 @@
 === Social Post Scheduler for LinkedIn ===
 Contributors: yourwporgusername
-Tags: social media, auto post, scheduling, publishing, cross-posting
+Tags: linkedin, social media, auto post, scheduling, cross-posting
 Requires at least: 6.3
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -41,6 +41,41 @@ This plugin publishes your WordPress posts to a LinkedIn organization page when 
 **LinkedIn access requirements**
 
 LinkedIn does not grant posting access by default. You must create an app in the LinkedIn Developer Portal, add the Community Management API product, and complete LinkedIn's review before the `w_organization_social` scope becomes available to your app. This plugin cannot bypass that process.
+
+== External services ==
+
+This plugin connects to the LinkedIn API to publish posts to a LinkedIn organization page. That is the plugin's entire purpose, and it is the only external service contacted.
+
+**When data is sent**
+
+The plugin contacts LinkedIn only in response to a deliberate action:
+
+1. When an administrator clicks **Connect to LinkedIn**, and again when LinkedIn redirects back to complete the connection.
+2. When an administrator clicks **Test connection** or **Send test post**.
+3. When a post that has been explicitly enabled for LinkedIn sharing is published, or when an administrator uses **Post now to LinkedIn** or **Resend**.
+4. When the stored access token is close to expiring and the LinkedIn app supports programmatic refresh.
+
+Nothing is sent on activation, on a page load, or on any schedule of the plugin's own choosing. If the site is never connected, the plugin never contacts LinkedIn at all.
+
+**What is sent**
+
+* During connection: your LinkedIn app's client ID and client secret, the authorisation code LinkedIn issued, and the redirect URL. These go to `www.linkedin.com`.
+* When publishing: the post title, the post excerpt or a generated summary, the post permalink, any hashtags you entered, the organization URN you configured, and the access token. These go to `api.linkedin.com`.
+* No visitor data, no site analytics, and no usage statistics are ever transmitted. The plugin sends nothing to the plugin author or to any third party other than LinkedIn.
+
+**Service terms**
+
+The service is provided by LinkedIn Corporation.
+
+* Terms of use: https://www.linkedin.com/legal/l/api-terms-of-use
+* Privacy policy: https://www.linkedin.com/legal/privacy-policy
+* User agreement: https://www.linkedin.com/legal/user-agreement
+
+By connecting the site you are agreeing to LinkedIn's terms on behalf of the LinkedIn account being connected.
+
+**Data stored on your site**
+
+Access tokens, the refresh token, and the client secret are encrypted at rest and stored in your own database. They are never displayed in the admin interface and never written to a log file. Publishing history is stored in a custom database table on your site and is removed completely when the plugin is deleted.
 
 == Installation ==
 
@@ -90,12 +125,6 @@ Yes. Each site in the network has its own connection, settings and logs. Network
 = Can I change what the post text says? =
 
 Yes, in three ways: edit the template on the settings screen, override the commentary per post in the editor, or use the `wpls_post_text` filter for full programmatic control.
-
-== Screenshots ==
-
-1. The settings screen, showing connection status and the redirect URL to register with LinkedIn.
-2. The per-post controls in the editor sidebar.
-3. The logs screen, showing publish attempts with status codes and retry counts.
 
 == Changelog ==
 
