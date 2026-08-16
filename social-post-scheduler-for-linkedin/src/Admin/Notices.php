@@ -62,13 +62,7 @@ class Notices {
 
 		$this->render_publish_result();
 
-		$screen = get_current_screen();
-		$id     = $screen ? (string) $screen->id : '';
-
-		// Connection health belongs on the plugin's own screens and the dashboard.
-		$relevant = 'dashboard' === $id || false !== strpos( $id, SettingsPage::SLUG ) || false !== strpos( $id, LogsPage::SLUG );
-
-		if ( ! $relevant ) {
+		if ( ! $this->is_relevant_screen() ) {
 			return;
 		}
 
@@ -113,6 +107,36 @@ class Notices {
 				__( 'Reconnect', 'social-post-scheduler-for-linkedin' )
 			);
 		}
+	}
+
+	/**
+	 * Whether connection notices belong on the current screen.
+	 *
+	 * Deliberately excludes the Dashboard. These notices already disappear the
+	 * moment the underlying problem is resolved, which the plugin directory
+	 * guidelines accept in place of a dismiss button, but a warning that
+	 * follows an administrator onto a screen with nothing to do with this
+	 * plugin is still a nag. They are shown where the fix is: the plugin's own
+	 * screens, and the Plugins list an administrator lands on after activating.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return bool True when a connection notice may be printed.
+	 */
+	private function is_relevant_screen() {
+		$screen = get_current_screen();
+
+		if ( ! $screen ) {
+			return false;
+		}
+
+		$id = (string) $screen->id;
+
+		if ( 'plugins' === $id || 'plugins-network' === $id ) {
+			return true;
+		}
+
+		return false !== strpos( $id, SettingsPage::SLUG ) || false !== strpos( $id, LogsPage::SLUG );
 	}
 
 	/**

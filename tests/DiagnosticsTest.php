@@ -7,6 +7,7 @@
 
 namespace WPLS\Tests;
 
+use WPLS\Admin\Notices;
 use WPLS\Auth\TokenStore;
 use WPLS\LinkedIn\Publisher;
 use WPLS\Scheduler\Hooks;
@@ -263,6 +264,74 @@ class DiagnosticsTest extends TestCase {
 
 		$this->assertIsString( $json, 'A post with invalid UTF-8 must still produce a sendable body.' );
 		$this->assertIsArray( json_decode( $json, true ) );
+	}
+
+	/**
+	 * Connection notices appear where the fix is, and nowhere else.
+	 *
+	 * Plugin directory guideline 11 treats warnings that follow an
+	 * administrator around the admin as hijacking, so these must not reach the
+	 * Dashboard or unrelated screens.
+	 *
+	 * @return void
+	 */
+	public function test_connection_notices_are_scoped_to_relevant_screens() {
+		// CLI does not load the admin bootstrap, so pull in the screen API.
+		require_once ABSPATH . 'wp-admin/includes/class-wp-screen.php';
+		require_once ABSPATH . 'wp-admin/includes/screen.php';
+
+		( new TokenStore() )->clear();
+
+		$admin = get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+			)
+		);
+
+		$this->assertNotEmpty( $admin, 'The test site needs an administrator.' );
+
+		$previous = get_current_user_id();
+		wp_set_current_user( $admin[0]->ID );
+
+		$notices = new Notices();
+
+		$render = static function () use ( $notices ) {
+			ob_start();
+			$notices->render();
+
+			return (string) ob_get_clean();
+		};
+
+		$expectations = array(
+			'dashboard'            => false,
+			'edit-post'            => false,
+			'options-general'      => false,
+			'plugins'              => true,
+			'toplevel_page_wpls-settings' => true,
+		);
+
+		foreach ( $expectations as $screen_id => $should_show ) {
+			set_current_screen( $screen_id );
+
+			$output = $render();
+
+			if ( $should_show ) {
+				$this->assertStringContainsString(
+					'not connected to LinkedIn',
+					$output,
+					"Expected a connection notice on the {$screen_id} screen."
+				);
+			} else {
+				$this->assertStringNotContainsString(
+					'not connected to LinkedIn',
+					$output,
+					"A connection notice must not appear on the {$screen_id} screen."
+				);
+			}
+		}
+
+		wp_set_current_user( $previous );
 	}
 
 	/**
