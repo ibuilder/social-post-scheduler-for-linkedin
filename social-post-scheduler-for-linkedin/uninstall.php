@@ -5,7 +5,13 @@
  * @package WPLS
  */
 
+/*
+ * WP_UNINSTALL_PLUGIN is the guard WordPress documents for this file: it is
+ * defined only when core is genuinely running an uninstall. ABSPATH is checked
+ * as well so the file is inert if it is ever reached any other way.
+ */
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
+defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/src/Autoloader.php';
 
