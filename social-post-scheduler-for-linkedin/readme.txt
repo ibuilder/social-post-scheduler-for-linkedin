@@ -1,5 +1,5 @@
 === Social Post Scheduler for LinkedIn ===
-Contributors: yourwporgusername
+Contributors: blackrebel
 Tags: linkedin, social media, auto post, scheduling, cross-posting
 Requires at least: 6.3
 Tested up to: 7.0
